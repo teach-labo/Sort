@@ -140,6 +140,11 @@ li small{color:#9e7b8e;font-size:14px}
 .toast{position:absolute;bottom:84px;left:50%;transform:translateX(-50%);background:rgba(107,78,93,.92);color:#fff;padding:8px 20px;border-radius:99px;font-size:15px;font-weight:700;opacity:0;pointer-events:none;z-index:8;white-space:nowrap;transition:opacity .2s}
 .toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+html{overflow:hidden}
+#stage{position:fixed!important}
+#stage.port #menuScreen{flex-direction:column;padding:20px 40px;gap:14px;overflow:auto}.port .setup{width:100%}.port .board-panel{flex:none;min-height:220px}
+.port .topbar{height:auto;flex-wrap:wrap;justify-content:center;padding:14px;gap:10px}
+.port .bolt-row{gap:14px;flex-wrap:wrap}.port .bolt-slot{width:126px}
 </style>
 </head>
 <body>
@@ -822,7 +827,7 @@ window.KIT = (() => {
   kit.mount($('menuSound').parentNode, $('menuSound'));
   kit.mount($('pauseModal').querySelector('.panel'), null, 'music');
   function fit() {
-    $('stage').style.transform = `translate(-50%,-50%) scale(${Math.min(innerWidth / 1280, innerHeight / 720)})`;
+    const st=$('stage'),p=innerHeight>innerWidth,w=p?720:1280,h=p?1280:720;st.classList.toggle('port',p);st.style.width=w+'px';st.style.height=h+'px';st.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/w,innerHeight/h)})`;
   }
   addEventListener('resize', fit);
   fit();
